@@ -65,7 +65,8 @@ if (process.env.SMTP_HOST) {
 }
 
 async function notify(record) {
-  if (!mailer) return;
+  if (!mailer) return console.log(`Email notifications disabled (SMTP_HOST not set) — ${record.reference} not emailed`);
+  if (!process.env.SMTP_PASS) console.warn('SMTP_PASS is not set — Gmail will reject the login');
   const to = process.env.NOTIFY_EMAIL || BUSINESS.EMAIL;
   const lines = Object.entries(record.fields).map(([k, v]) => `${k}: ${v}`).join('\n');
   try {
@@ -76,6 +77,7 @@ async function notify(record) {
       subject: `[Website] New ${record.label} — ${record.reference}`,
       text: `${record.label} received ${record.createdAt}\nReference: ${record.reference}\n\n${lines}`,
     });
+    console.log(`Notification email for ${record.reference} sent to ${to}`);
   } catch (err) {
     console.error('Email notification failed:', err.message);
   }
@@ -193,6 +195,7 @@ app.post('/api/:form', rateLimit, async (req, res) => {
     fields,
   };
   saveSubmission(record);
+  console.log(`Received ${record.type} submission ${record.reference}`);
   notify(record);
   res.json({ ok: true, reference: record.reference });
 });
@@ -277,4 +280,13 @@ app.use((req, res) => {
   res.status(404).type('html').send(renderPage('404'));
 });
 
-app.listen(PORT, () => console.log(`Regalline Solutions site running on http://localhost:${PORT}`));
+app.listen(PORT, () => {
+  console.log(`Regalline Solutions site running on http://localhost:${PORT}`);
+  if (mailer) {
+    mailer.verify()
+      .then(() => console.log(`Email OK: logged in to ${process.env.SMTP_HOST} as ${process.env.SMTP_USER}`))
+      .catch((err) => console.error(`Email login FAILED for ${process.env.SMTP_USER}: ${err.message}`));
+  } else {
+    console.log('Email notifications disabled (SMTP_HOST not set)');
+  }
+});
