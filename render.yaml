@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: regalline-solutions-site
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BUSINESS_PHONE
+        value: "(555) 555-0123"
+      - key: BUSINESS_EMAIL
+        value: info@regallinesolutions.com
+      - key: LICENSE_NUMBER
+        value: "Lic. #0000000"
+      - key: SERVICE_AREA
+        value: Serving the Greater Metro Area
+      - key: ADMIN_PASSWORD
+        generateValue: true
