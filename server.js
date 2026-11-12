@@ -64,11 +64,41 @@ if (process.env.SMTP_HOST) {
   });
 }
 
+// Resend (https://resend.com) sends over HTTPS, which works on Render's free
+// plan (it blocks outbound SMTP ports). Preferred when RESEND_API_KEY is set.
+async function sendViaResend({ to, replyTo, subject, text }) {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.RESEND_FROM || 'Regalline Website <onboarding@resend.dev>',
+      to: [to],
+      reply_to: replyTo,
+      subject,
+      text,
+    }),
+  });
+  if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+}
+
 async function notify(record) {
-  if (!mailer) return console.log(`Email notifications disabled (SMTP_HOST not set) — ${record.reference} not emailed`);
-  if (!process.env.SMTP_PASS) console.warn('SMTP_PASS is not set — Gmail will reject the login');
   const to = process.env.NOTIFY_EMAIL || BUSINESS.EMAIL;
   const lines = Object.entries(record.fields).map(([k, v]) => `${k}: ${v}`).join('\n');
+  const message = {
+    to,
+    replyTo: record.fields.email || undefined,
+    subject: `[Website] New ${record.label} — ${record.reference}`,
+    text: `${record.label} received ${record.createdAt}\nReference: ${record.reference}\n\n${lines}`,
+  };
+  if (process.env.RESEND_API_KEY) {
+    try {
+      await sendViaResend(message);
+      return console.log(`Notification email for ${record.reference} sent to ${to} via Resend`);
+    } catch (err) {
+      return console.error('Email notification failed:', err.message);
+    }
+  }
+  if (!mailer) return console.log(`Email notifications disabled (no RESEND_API_KEY or SMTP_HOST) — ${record.reference} not emailed`);
   try {
     await mailer.sendMail({
       from: process.env.SMTP_FROM || process.env.SMTP_USER || to,
@@ -282,11 +312,13 @@ app.use((req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Regalline Solutions site running on http://localhost:${PORT}`);
-  if (mailer) {
+  if (process.env.RESEND_API_KEY) {
+    console.log(`Email notifications via Resend → ${process.env.NOTIFY_EMAIL || BUSINESS.EMAIL}`);
+  } else if (mailer) {
     mailer.verify()
       .then(() => console.log(`Email OK: logged in to ${process.env.SMTP_HOST} as ${process.env.SMTP_USER}`))
       .catch((err) => console.error(`Email login FAILED for ${process.env.SMTP_USER}: ${err.message}`));
   } else {
-    console.log('Email notifications disabled (SMTP_HOST not set)');
+    console.log('Email notifications disabled (set RESEND_API_KEY to enable)');
   }
 });

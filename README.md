@@ -25,7 +25,8 @@ npm start          # http://localhost:3000
 |---|---|
 | `BUSINESS_PHONE`, `BUSINESS_EMAIL`, `LICENSE_NUMBER`, `SERVICE_AREA`, `BUSINESS_HOURS` | Business details shown site-wide |
 | `ADMIN_PASSWORD` | Enables `/admin` inbox (disabled if unset) |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Optional: email a notification for every submission |
+| `RESEND_API_KEY` | Recommended: email a notification for every submission via Resend (works on Render free plan) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Alternative to Resend — note Render's free plan blocks outbound SMTP, so this needs a paid instance |
 | `NOTIFY_EMAIL` | Where notifications go (defaults to `BUSINESS_EMAIL`) |
 | `DATA_DIR` | Where submissions are stored (default `./data`) |
 
