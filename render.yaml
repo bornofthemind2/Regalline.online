@@ -11,11 +11,11 @@ services:
       - key: NODE_ENV
         value: production
       - key: BUSINESS_PHONE
-        value: "(555) 555-0123"
+        value: "(619) 997-4631"
       - key: BUSINESS_EMAIL
         value: info@regallinesolutions.com
       - key: LICENSE_NUMBER
-        value: "Lic. #0000000"
+        value: "Lic. #2796655981"
       - key: SERVICE_AREA
         value: Serving the Greater Metro Area
       - key: ADMIN_PASSWORD

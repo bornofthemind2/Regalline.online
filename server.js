@@ -18,9 +18,9 @@ const DATA_FILE = path.join(DATA_DIR, 'submissions.jsonl');
 // ---------------------------------------------------------------------------
 const BUSINESS = {
   NAME: 'Regalline Solutions',
-  PHONE: process.env.BUSINESS_PHONE || '(555) 555-0123',
+  PHONE: process.env.BUSINESS_PHONE || '(619) 997-4631',
   EMAIL: process.env.BUSINESS_EMAIL || 'info@regallinesolutions.com',
-  LICENSE: process.env.LICENSE_NUMBER || 'Lic. #0000000',
+  LICENSE: process.env.LICENSE_NUMBER || 'Lic. #2796655981',
   SERVICE_AREA: process.env.SERVICE_AREA || 'Serving the Greater Metro Area',
   ADDRESS: process.env.BUSINESS_ADDRESS || 'Mon–Sat · By appointment',
   HOURS: process.env.BUSINESS_HOURS || 'Mon–Fri 7:00 AM – 6:00 PM · Sat 8:00 AM – 2:00 PM',
