@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a Renovation Quote | Instant Estimate — Regalline Solutions</title>
+  <meta name="description" content="Get an instant price range for your kitchen, bathroom or home renovation, then request a detailed written quote from Regalline Solutions.">
+  <!--#head-->
+</head>
+<body>
+<!--#header-->
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> / Get a Quote</div>
+      <h1>Generate Your Renovation Quote</h1>
+      <p class="lead">Build an instant ballpark estimate below, then send it to us for a detailed, itemized written quote — free and with no obligation.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container form-layout">
+      <div class="form-card">
+        <form data-form="quote" novalidate
+              data-success-title="Quote request sent!"
+              data-success-text="We'll review your project details and follow up within one business day to schedule a site visit and prepare your written quote.">
+          <fieldset>
+            <legend>1. Project type</legend>
+            <div class="choice-grid">
+              <label class="choice"><input type="radio" name="projectType" value="kitchen" checked required><span><strong>Kitchen</strong><small>Remodel or refresh</small></span></label>
+              <label class="choice"><input type="radio" name="projectType" value="bathroom" required><span><strong>Bathroom</strong><small>Full or partial</small></span></label>
+              <label class="choice"><input type="radio" name="projectType" value="whole-home" required><span><strong>Whole Home</strong><small>Multi-room renovation</small></span></label>
+              <label class="choice"><input type="radio" name="projectType" value="basement" required><span><strong>Basement</strong><small>Finish or remodel</small></span></label>
+              <label class="choice"><input type="radio" name="projectType" value="addition" required><span><strong>Addition</strong><small>New living space</small></span></label>
+              <label class="choice"><input type="radio" name="projectType" value="other" required><span><strong>Repairs / Other</strong><small>Smaller projects</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Size &amp; scope</legend>
+            <div class="field">
+              <label for="size">Approximate area: <span class="range-value"><span id="size-out">150</span> sq ft</span></label>
+              <input type="range" id="size" min="20" max="4000" step="10" value="150">
+              <span class="hint">Not sure? A typical kitchen is 150 sq ft; a full bathroom is 40–80 sq ft.</span>
+            </div>
+            <div class="field">
+              <span class="label">Scope of work</span>
+              <div class="choice-grid">
+                <label class="choice"><input type="radio" name="scope" value="refresh"><span><strong>Cosmetic refresh</strong><small>Surfaces, fixtures, paint</small></span></label>
+                <label class="choice"><input type="radio" name="scope" value="full" checked><span><strong>Full remodel</strong><small>Gut &amp; rebuild, same layout</small></span></label>
+                <label class="choice"><input type="radio" name="scope" value="layout"><span><strong>Layout change</strong><small>Move walls, plumbing, etc.</small></span></label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label">Finish level</span>
+              <div class="choice-grid">
+                <label class="choice"><input type="radio" name="finish" value="standard" checked><span><strong>Standard</strong><small>Quality builder-grade</small></span></label>
+                <label class="choice"><input type="radio" name="finish" value="premium"><span><strong>Premium</strong><small>Upgraded materials</small></span></label>
+                <label class="choice"><input type="radio" name="finish" value="luxury"><span><strong>Luxury</strong><small>Custom, high-end</small></span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Add-ons</legend>
+            <div class="checks-grid">
+              <label class="check-inline"><input type="checkbox" name="addons" value="permits" checked> Permits &amp; inspections</label>
+              <label class="check-inline"><input type="checkbox" name="addons" value="design"> Design &amp; drawings</label>
+              <label class="check-inline"><input type="checkbox" name="addons" value="demolition" checked> Demolition &amp; haul-away</label>
+              <label class="check-inline"><input type="checkbox" name="addons" value="flooring"> New flooring</label>
+              <label class="check-inline"><input type="checkbox" name="addons" value="plumbing"> Plumbing relocation</label>
+              <label class="check-inline"><input type="checkbox" name="addons" value="electrical"> Electrical upgrade</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>4. Send me a detailed quote</legend>
+            <div class="form-row">
+              <div class="field"><label for="name">Full name<span class="req">*</span></label><input type="text" id="name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="phone">Phone<span class="req">*</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" required></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="email">Email<span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" required></div>
+              <div class="field">
+                <label for="budget">Target budget</label>
+                <select id="budget" name="budget">
+                  <option value="">Prefer not to say</option>
+                  <option value="under-15k">Under $15,000</option>
+                  <option value="15-35k">$15,000 – $35,000</option>
+                  <option value="35-75k">$35,000 – $75,000</option>
+                  <option value="75-150k">$75,000 – $150,000</option>
+                  <option value="150k+">$150,000+</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="address">Project address</label><input type="text" id="address" name="address" autocomplete="street-address" placeholder="Street, city, ZIP"></div>
+            <div class="field"><label for="details">Project details</label><textarea id="details" name="details" placeholder="Tell us about your goals, must-haves and timeline."></textarea></div>
+            <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-gold btn-block">Request My Written Quote</button>
+          <div class="form-status" role="alert"></div>
+        </form>
+      </div>
+
+      <aside>
+        <div class="estimate" aria-live="polite">
+          <span class="eyebrow">Instant Estimate</span>
+          <h3 class="mb-0">Estimated project range</h3>
+          <div class="range" id="est-range">—</div>
+          <div class="range-sub">Estimated timeline: <strong id="est-timeline" style="color:#fff">—</strong></div>
+          <dl id="est-lines"></dl>
+          <button type="button" id="print-estimate" class="btn btn-outline-light btn-block no-print">Print / Save Estimate</button>
+          <p class="disclaimer">This ballpark range is for planning purposes only and is not a binding quote. Final pricing depends on site conditions, material selections and local permit requirements, and is provided in a written quote after an on-site consultation.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!--#footer-->
+</body>
+</html>

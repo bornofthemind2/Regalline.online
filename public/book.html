@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Consultation or Inspection | Regalline Solutions</title>
+  <meta name="description" content="Schedule a free in-home renovation consultation or an on-site inspection with Regalline Solutions. Choose a date and time online.">
+  <!--#head-->
+</head>
+<body>
+<!--#header-->
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> / Book an Appointment</div>
+      <h1>Book a Consultation or Inspection</h1>
+      <p class="lead">Pick a type of visit, choose a date and time that suits you, and we'll confirm your appointment within one business day.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container form-layout">
+      <div class="form-card">
+        <form data-form="booking" novalidate
+              data-success-title="Your appointment is requested!"
+              data-success-text="We'll call or email to confirm your visit within one business day. Please keep your reference number handy.">
+          <fieldset>
+            <legend>1. What type of visit?</legend>
+            <div class="choice-grid">
+              <label class="choice"><input type="radio" name="appointmentType" value="consultation" checked required>
+                <span><strong>Free Consultation</strong><small>Discuss your goals, budget and ideas. ~60 min.</small></span></label>
+              <label class="choice"><input type="radio" name="appointmentType" value="inspection" required>
+                <span><strong>On-site Inspection</strong><small>Assess conditions, code issues or pre-purchase. ~90 min.</small></span></label>
+              <label class="choice"><input type="radio" name="appointmentType" value="permit-review" required>
+                <span><strong>Permit Review</strong><small>Review plans &amp; permit needs for your project. ~45 min.</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Choose a date &amp; time</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="date">Preferred date<span class="req">*</span></label>
+                <input type="date" id="date" name="date" required>
+                <span class="hint">Monday–Saturday, up to 90 days ahead.</span>
+              </div>
+              <div class="field">
+                <label for="projectType">Project type</label>
+                <select id="projectType" name="projectType">
+                  <option value="kitchen">Kitchen</option>
+                  <option value="bathroom">Bathroom</option>
+                  <option value="whole-home">Whole-home renovation</option>
+                  <option value="basement">Basement</option>
+                  <option value="addition">Addition</option>
+                  <option value="other">Other / not sure</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label">Available times<span class="req">*</span></span>
+              <div id="slots" aria-live="polite"></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Your details</legend>
+            <div class="form-row">
+              <div class="field"><label for="name">Full name<span class="req">*</span></label><input type="text" id="name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="phone">Phone<span class="req">*</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" required></div>
+            </div>
+            <div class="field"><label for="email">Email<span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" required></div>
+            <div class="field"><label for="address">Project address<span class="req">*</span></label><input type="text" id="address" name="address" autocomplete="street-address" placeholder="Street, city, ZIP" required></div>
+            <div class="field"><label for="notes">Anything we should know?</label><textarea id="notes" name="notes" placeholder="Describe your project, access instructions, pets, etc."></textarea></div>
+            <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-gold btn-block">Request Appointment</button>
+          <div class="form-status" role="alert"></div>
+          <p class="small-print">Consultations are free with no obligation. We'll confirm your time slot by phone or email.</p>
+        </form>
+      </div>
+
+      <aside>
+        <div class="side-card dark">
+          <h3>What to expect</h3>
+          <ul class="check-list">
+            <li>A licensed contractor visits — not a salesperson</li>
+            <li>Measurements, photos and a condition assessment</li>
+            <li>Honest guidance on scope, budget and permits</li>
+            <li>A written, itemized quote after the visit</li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <h3>Prefer to call?</h3>
+          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:{{PHONE_LINK}}">{{PHONE}}</a></div>
+          <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>{{HOURS}}</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!--#footer-->
+</body>
+</html>
