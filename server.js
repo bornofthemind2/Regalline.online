@@ -253,7 +253,7 @@ function cached(key, render) {
   if (process.env.NODE_ENV === 'production') pageCache.set(key, html);
   return html;
 }
-const sendPage = (res, key, render) => res.type('html').send(cached(key, render));
+const sendPage = (res, key, render) => res.type('html').setHeader('Cache-Control', 'no-cache').send(cached(key, render));
 
 // Hand-written pages in /public
 const STATIC_PAGES = { '/': 'index', '/services': 'services', '/book': 'book', '/permits': 'permits', '/quote': 'quote', '/contact': 'contact', '/about': 'about' };
@@ -276,7 +276,14 @@ for (const key of Object.keys(INFO_PAGES)) {
 }
 
 app.use('/partials', (req, res, next) => res.status(404).end());
-app.use(express.static(PUBLIC_DIR, { index: false, extensions: [], maxAge: '1h' }));
+app.use(express.static(PUBLIC_DIR, {
+  index: false,
+  extensions: [],
+  setHeaders: (res, filePath) => {
+    // CSS/JS are referenced with ?v=<hash>, so a long cache is safe; other files cache briefly.
+    res.setHeader('Cache-Control', /\.(css|js)$/.test(filePath) ? 'public, max-age=31536000, immutable' : 'public, max-age=3600');
+  },
+}));
 
 app.use((req, res) => {
   res.status(404).type('html').send(cached('404', () => renderStaticPage(BUSINESS, '404', req.path)));
