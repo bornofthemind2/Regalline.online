@@ -12,6 +12,15 @@
     });
   }
 
+  // Mobile submenus
+  document.querySelectorAll('.sub-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.nav-item');
+      const open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
   // Reveal on scroll -------------------------------------------------------
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -98,6 +107,7 @@
           <h2>${form.dataset.successTitle || 'Thank you!'}</h2>
           <p class="muted">${form.dataset.successText || 'We received your request and will be in touch within one business day.'}</p>
           <div>Your reference number</div><div class="ref"></div>
+          <p class="small-print">Use this reference number and your email to check your request status anytime at <a href="/client-login">Client Login</a>.</p>
           <p><a class="btn btn-navy" href="/">Back to home</a></p>`;
         success.querySelector('.ref').textContent = json.reference;
         form.replaceWith(success);

@@ -4,6 +4,8 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { SECTIONS, INFO_PAGES, renderSectionHub, renderServicePage, renderInfoPage, renderStaticPage } = require('./lib/render');
+const { mountPortal } = require('./lib/portal');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -48,6 +50,12 @@ function readSubmissions() {
 
 function saveSubmission(record) {
   fs.appendFileSync(DATA_FILE, JSON.stringify(record) + '\n');
+}
+
+function writeSubmissions(records) {
+  const tmp = DATA_FILE + '.tmp';
+  fs.writeFileSync(tmp, records.map((r) => JSON.stringify(r)).join('\n') + (records.length ? '\n' : ''));
+  fs.renameSync(tmp, DATA_FILE);
 }
 
 // ---------------------------------------------------------------------------
@@ -217,7 +225,7 @@ app.post('/api/:form', rateLimit, async (req, res) => {
 
   const record = {
     id: crypto.randomUUID(),
-    reference: `${def.prefix}-${Date.now().toString(36).toUpperCase().slice(-6)}`,
+    reference: `${def.prefix}-${Array.from(crypto.randomBytes(8), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('')}`,
     type: req.params.form,
     label: def.label,
     status: 'new',
@@ -231,83 +239,47 @@ app.post('/api/:form', rateLimit, async (req, res) => {
 });
 
 // ---------------------------------------------------------------------------
-// Admin inbox (enabled only when ADMIN_PASSWORD is set)
+// Client & contractor portals (see lib/portal.js)
 // ---------------------------------------------------------------------------
-function requireAdmin(req, res, next) {
-  const pass = process.env.ADMIN_PASSWORD;
-  if (!pass) return res.status(404).send('Not found');
-  const [scheme, encoded] = (req.headers.authorization || '').split(' ');
-  if (scheme === 'Basic' && encoded) {
-    const [, given] = Buffer.from(encoded, 'base64').toString().split(/:(.*)/s);
-    const a = Buffer.from(String(given || ''));
-    const b = Buffer.from(pass);
-    if (a.length === b.length && crypto.timingSafeEqual(a, b)) return next();
-  }
-  res.setHeader('WWW-Authenticate', 'Basic realm="Regalline Admin"');
-  res.status(401).send('Authentication required');
-}
-
-app.get('/admin/submissions.json', requireAdmin, (req, res) => res.json(readSubmissions().reverse()));
-
-app.get('/admin', requireAdmin, (req, res) => {
-  const rows = readSubmissions().reverse();
-  const cards = rows.length
-    ? rows
-        .map((r) => {
-          const fields = Object.entries(r.fields)
-            .map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`)
-            .join('');
-          return `<article class="card"><header><span class="tag tag-${r.type}">${escapeHtml(r.label)}</span>
-            <strong>${escapeHtml(r.reference)}</strong><time>${new Date(r.createdAt).toLocaleString()}</time></header>
-            <dl>${fields}</dl></article>`;
-        })
-        .join('')
-    : '<p class="empty">No submissions yet.</p>';
-  res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Admin Inbox · Regalline Solutions</title><meta name="robots" content="noindex">
-  <style>
-    body{font-family:system-ui,sans-serif;background:#f4f2ee;color:#1c2333;margin:0;padding:24px}
-    h1{margin:0 0 4px}p.sub{margin:0 0 24px;color:#5b6475}
-    .card{background:#fff;border-radius:10px;padding:16px 20px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-    .card header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-    time{color:#5b6475;font-size:.9em;margin-left:auto}
-    .tag{font-size:.75em;padding:3px 8px;border-radius:99px;background:#e6e9f0;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-    .tag-booking{background:#fdf0d5}.tag-permit{background:#dcefe3}.tag-quote{background:#e3e7fb}
-    dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}
-    dt{font-weight:600;color:#5b6475}dd{margin:0;white-space:pre-wrap;word-break:break-word}
-    .empty{color:#5b6475}
-  </style></head><body><h1>Website Inbox</h1><p class="sub">${rows.length} submission(s) · <a href="/admin/submissions.json">Download JSON</a></p>${cards}</body></html>`);
-});
+mountPortal(app, { business: BUSINESS, readSubmissions, writeSubmissions });
 
 // ---------------------------------------------------------------------------
-// Pages — HTML templated with business details
+// Pages
 // ---------------------------------------------------------------------------
-const PAGES = { '/': 'index', '/services': 'services', '/book': 'book', '/permits': 'permits', '/quote': 'quote', '/contact': 'contact', '/about': 'about' };
 const pageCache = new Map();
-
-function renderPage(name) {
-  if (pageCache.has(name)) return pageCache.get(name);
-  let html = fs.readFileSync(path.join(PUBLIC_DIR, `${name}.html`), 'utf8');
-  const partials = ['head', 'header', 'footer'];
-  for (const p of partials) {
-    html = html.replace(`<!--#${p}-->`, fs.readFileSync(path.join(PUBLIC_DIR, 'partials', `${p}.html`), 'utf8'));
-  }
-  html = html.replace(/\{\{(\w+)\}\}/g, (m, key) => (key in BUSINESS ? escapeHtml(BUSINESS[key]) : m));
-  html = html.replace(`data-page="${name}"`, `data-page="${name}" aria-current="page"`);
-  if (process.env.NODE_ENV === 'production') pageCache.set(name, html);
+function cached(key, render) {
+  if (pageCache.has(key)) return pageCache.get(key);
+  const html = render();
+  if (process.env.NODE_ENV === 'production') pageCache.set(key, html);
   return html;
 }
+const sendPage = (res, key, render) => res.type('html').send(cached(key, render));
 
-for (const [route, name] of Object.entries(PAGES)) {
-  app.get(route, (req, res) => res.type('html').send(renderPage(name)));
+// Hand-written pages in /public
+const STATIC_PAGES = { '/': 'index', '/services': 'services', '/book': 'book', '/permits': 'permits', '/quote': 'quote', '/contact': 'contact', '/about': 'about' };
+for (const [route, name] of Object.entries(STATIC_PAGES)) {
+  app.get(route, (req, res) => sendPage(res, route, () => renderStaticPage(BUSINESS, name, route)));
   if (route !== '/') app.get(`/${name}.html`, (req, res) => res.redirect(301, route));
 }
 app.get('/index.html', (req, res) => res.redirect(301, '/'));
 
+// Generated service pages (content/pages.js)
+for (const section of SECTIONS) {
+  app.get(`/${section.key}`, (req, res) => sendPage(res, `/${section.key}`, () => renderSectionHub(BUSINESS, section)));
+  for (const page of section.children) {
+    const route = `/${section.key}/${page.slug}`;
+    app.get(route, (req, res) => sendPage(res, route, () => renderServicePage(BUSINESS, section, page)));
+  }
+}
+for (const key of Object.keys(INFO_PAGES)) {
+  app.get(`/${key}`, (req, res) => sendPage(res, `/${key}`, () => renderInfoPage(BUSINESS, key)));
+}
+
+app.use('/partials', (req, res, next) => res.status(404).end());
 app.use(express.static(PUBLIC_DIR, { index: false, extensions: [], maxAge: '1h' }));
 
 app.use((req, res) => {
-  res.status(404).type('html').send(renderPage('404'));
+  res.status(404).type('html').send(cached('404', () => renderStaticPage(BUSINESS, '404', req.path)));
 });
 
 app.listen(PORT, () => {
