@@ -17,6 +17,6 @@ services:
       - key: LICENSE_NUMBER
         value: "Lic. #2796655981"
       - key: SERVICE_AREA
-        value: Serving the Greater Metro Area
+        value: "Serving the DMV — DC, Maryland & Virginia"
       - key: ADMIN_PASSWORD
         generateValue: true
