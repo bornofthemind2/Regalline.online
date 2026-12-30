@@ -2,17 +2,17 @@
    Regalline Solutions — site styles
    ========================================================================== */
 :root {
-  --navy-900: #0e1626;
+  --navy-900: #10182B;
   --navy-800: #16213a;
   --navy-700: #1f2d4d;
   --navy-600: #2c3d63;
-  --gold-500: #c9a24a;
+  --gold-500: #CAA24B;
   --gold-400: #d8b665;
   --gold-100: #f6eedb;
-  --stone-50: #faf8f4;
+  --stone-50: #F9F8F4;
   --stone-100: #f3efe7;
   --stone-200: #e7e1d5;
-  --ink: #1c2333;
+  --ink: #0E1525;
   --muted: #5b6475;
   --white: #ffffff;
   --success: #2f7a4f;
@@ -91,12 +91,14 @@ p { margin: 0 0 1em; }
 .topbar .badge-license { display: inline-flex; align-items: center; gap: 6px; }
 
 .site-header {
-  position: sticky; top: 0; z-index: 50; background: rgba(250, 248, 244, .96);
+  position: sticky; top: 0; z-index: 50; background: rgba(249, 248, 244, .96);
   backdrop-filter: saturate(160%) blur(8px); border-bottom: 1px solid var(--stone-200);
 }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 20px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy-900); }
-.brand-mark { width: 42px; height: 42px; flex: none; }
+.brand-logo { height: 64px; width: auto; flex: none; }
+.site-footer .brand-logo { height: 72px; margin-left: -8px; }
+@media (max-width: 560px) { .site-header .brand-logo { height: 54px; } }
 .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
 .brand-name { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; letter-spacing: .01em; }
 .brand-tag { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-500); font-weight: 700; margin-top: 3px; }
